@@ -1,0 +1,5 @@
+error: attributes are not supported here
+  --> ui/local-shared-attribute.rs:18:9
+   |
+18 |         b, // Error
+   |         ^
