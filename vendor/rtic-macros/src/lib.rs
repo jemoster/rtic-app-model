@@ -4,6 +4,8 @@
 )]
 
 mod analyze;
+#[cfg(feature = "app-model")]
+mod app_model;
 mod check;
 mod codegen;
 mod preprocess;
@@ -48,6 +50,9 @@ pub fn app(_args: TokenStream, _input: TokenStream) -> TokenStream {
     }
 
     let analysis = analyze::app(analysis, &app);
+
+    #[cfg(feature = "app-model")]
+    app_model::emit(&app, &analysis);
 
     let ts = codegen::app(&app, &analysis);
 

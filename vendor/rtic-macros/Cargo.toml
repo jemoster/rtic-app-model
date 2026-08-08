@@ -46,6 +46,10 @@ riscv-mecall = []
 # backend API test
 test-template = []
 
+# Fork-local: serialize the parsed `App` and derived `Analysis` to disk.
+# Not a backend; `build.rs` must not mistake it for one.
+app-model = []
+
 [dependencies]
 indexmap = "2.0.0"
 proc-macro2 = "1.0.49"

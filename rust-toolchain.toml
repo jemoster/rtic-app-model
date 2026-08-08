@@ -1,0 +1,6 @@
+[toolchain]
+# `rtic` 2.3.0 is edition 2024, so 1.85 is the floor. Pinned rather than
+# `stable` so that the emitted model is reproducible across machines.
+channel = "1.89.0"
+components = ["rustfmt", "clippy"]
+targets = ["thumbv7m-none-eabi"]

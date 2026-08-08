@@ -3,6 +3,8 @@ fn non_default_features() -> impl Iterator<Item = String> {
         k.strip_prefix("CARGO_FEATURE_")
             .map(|v| v.to_lowercase().replace("_", "-"))
             .filter(|f| f != "default")
+            // Fork-local: `app-model` is not a backend, it is an opt-in emit path.
+            .filter(|f| f != "app-model")
     })
 }
 
