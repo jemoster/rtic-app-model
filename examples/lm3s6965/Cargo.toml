@@ -1,0 +1,35 @@
+[package]
+name = "rtic-app-model-example-lm3s6965"
+description = "A deliberately dense RTIC 2.x app used to exercise the app-model emit path"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+publish = false
+
+# Its own workspace: this crate builds for thumbv7m-none-eabi, which would fight
+# with the host-target workspace at the repository root.
+[workspace]
+
+[features]
+# Turning this on is the only thing needed to get a model out of a build.
+# It forwards to the fork's own `app-model` feature; because cargo unifies
+# features per package instance, the `rtic-macros` that `rtic` expands through is
+# the same instance, so the emit path switches on for the real expansion.
+app-model = ["rtic-macros/app-model"]
+
+[dependencies]
+rtic = { version = "2.3.0", features = ["thumbv7-backend"] }
+cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
+cortex-m-semihosting = "0.5.0"
+lm3s6965 = "0.2"
+panic-semihosting = { version = "0.6.0", features = ["exit"] }
+
+# Named directly, and only so that the `app-model` feature above has something to
+# forward to. `[patch]` entries cannot carry `features`, so the opt-in has to
+# travel along a real dependency edge.
+rtic-macros = "=2.3.0"
+
+# `rtic` still comes from crates.io; only the proc macro it expands through is
+# replaced by the local fork.
+[patch.crates-io]
+rtic-macros = { path = "../../vendor/rtic-macros" }
